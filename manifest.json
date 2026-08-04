@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "국회도서관 출판사 차단기",
+  "version": "1.1.0",
+  "description": "출판사별 도서 숨김·선호 상단 배치와 방향키 페이지 이동을 제공합니다.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "차단·선호 출판사 설정",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://nanet.dkyobobook.co.kr/content/contentList.ink*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

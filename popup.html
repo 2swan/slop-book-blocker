@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>출판사 설정</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <p class="eyebrow">국회도서관 전자책</p>
+        <h1>출판사 설정</h1>
+        <p class="description">
+          차단 도서는 숨기고, 선호 출판사의 도서는 가나다순으로 상단에 배치합니다.
+        </p>
+      </header>
+
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+
+      <section class="settings-section blocked-section" aria-labelledby="blocked-heading">
+        <h2 id="blocked-heading">차단 출판사</h2>
+        <p class="section-description">해당 출판사의 도서를 목록에서 완전히 숨깁니다.</p>
+        <form id="blocked-form" class="add-form">
+          <label for="blocked-input">차단할 출판사명</label>
+          <div class="input-row">
+            <input
+              id="blocked-input"
+              name="blocked-publisher"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+              placeholder="예: 선비북스"
+            >
+            <button type="submit" class="primary-button blocked-button">차단</button>
+          </div>
+        </form>
+        <p id="blocked-empty" class="empty-state" hidden>차단 중인 출판사가 없습니다.</p>
+        <ul id="blocked-list" class="publisher-list"></ul>
+      </section>
+
+      <section class="settings-section preferred-section" aria-labelledby="preferred-heading">
+        <h2 id="preferred-heading">선호 출판사</h2>
+        <p class="section-description">현재 페이지에서 도서를 상단에 가나다순으로 배치합니다.</p>
+        <form id="preferred-form" class="add-form">
+          <label for="preferred-input">선호할 출판사명</label>
+          <div class="input-row">
+            <input
+              id="preferred-input"
+              name="preferred-publisher"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+              placeholder="예: 한빛미디어"
+            >
+            <button type="submit" class="primary-button preferred-button">선호</button>
+          </div>
+        </form>
+        <p id="preferred-empty" class="empty-state" hidden>선호 중인 출판사가 없습니다.</p>
+        <ul id="preferred-list" class="publisher-list"></ul>
+      </section>
+
+      <footer>
+        <span>← 이전 페이지</span>
+        <span>→ 다음 페이지</span>
+      </footer>
+    </main>
+
+    <script src="core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
