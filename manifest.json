@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "국회도서관 출판사 차단기",
-  "version": "1.1.0",
-  "description": "출판사별 도서 숨김·선호 상단 배치와 방향키 페이지 이동을 제공합니다.",
+  "version": "1.2.0",
+  "description": "출판사별 도서 숨김·선호 상단 배치, 빈 페이지 자동 건너뛰기와 방향키 페이지 이동을 제공합니다.",
   "permissions": [
     "storage"
   ],
