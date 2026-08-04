@@ -8,9 +8,25 @@
   };
   let storageRevision = 0;
   let settingsReady = false;
+  let autoAdvancePending = false;
 
   function applyFilters() {
-    core.applyPublisherSettings(document, publisherSettings);
+    const filterResult = core.applyPublisherSettings(
+      document,
+      publisherSettings,
+    );
+
+    if (autoAdvancePending) {
+      return;
+    }
+
+    const nextLink = core.findAutoAdvanceLink(document, filterResult);
+    if (!nextLink) {
+      return;
+    }
+
+    autoAdvancePending = true;
+    nextLink.click();
   }
 
   function observeBookList() {

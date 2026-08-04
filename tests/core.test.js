@@ -513,3 +513,47 @@ test("findAdjacentPageLink returns null for invalid current pages and endpoints"
   assert.equal(core.findAdjacentPageLink(invalidRoot, 1), null);
   assert.equal(core.findAdjacentPageLink(firstPageRoot, -1), null);
 });
+
+test("findAutoAdvanceLink returns next link only when loaded cards are all hidden", () => {
+  const nextLink = { id: "page-3" };
+  const root = {
+    querySelector(selector) {
+      if (selector === "#contentList_pageNavi li.on a") {
+        return { textContent: "2" };
+      }
+      if (selector === '#contentList_pageNavi a[targetpage="3"]') {
+        return nextLink;
+      }
+      return null;
+    },
+  };
+
+  assert.equal(
+    core.findAutoAdvanceLink(root, { total: 20, hidden: 20, visible: 0 }),
+    nextLink,
+  );
+  assert.equal(
+    core.findAutoAdvanceLink(root, { total: 20, hidden: 19, visible: 1 }),
+    null,
+  );
+  assert.equal(
+    core.findAutoAdvanceLink(root, { total: 0, hidden: 0, visible: 0 }),
+    null,
+  );
+});
+
+test("findAutoAdvanceLink returns null when an empty last page has no next link", () => {
+  const root = {
+    querySelector(selector) {
+      if (selector === "#contentList_pageNavi li.on a") {
+        return { textContent: "9" };
+      }
+      return null;
+    },
+  };
+
+  assert.equal(
+    core.findAutoAdvanceLink(root, { total: 20, hidden: 20, visible: 0 }),
+    null,
+  );
+});
