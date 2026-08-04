@@ -361,3 +361,59 @@ test("content script preserves default keys for inputs and unavailable pages", a
   assert.equal(missingEvent.prevented, 0);
   assert.equal(environment.getPageLink(2).clicked, 0);
 });
+
+test("content script auto-advances once when every loaded card is blocked", async () => {
+  const first = createCard("Blocked Publisher", "first");
+  const second = createCard("Blocked Publisher", "second");
+  const environment = createContentEnvironment(
+    [first, second],
+    {
+      blockedPublishers: ["Blocked Publisher"],
+      preferredPublishers: [],
+    },
+    { currentPage: 2, targetPages: [3] },
+  );
+  await flushPromises();
+
+  assert.equal(environment.getPageLink(3).clicked, 1);
+
+  environment.getObserver().callback([
+    { type: "childList", addedNodes: [{}] },
+  ]);
+  assert.equal(environment.getPageLink(3).clicked, 1);
+});
+
+test("content script does not auto-advance before load, with visible books, or at the endpoint", async () => {
+  const visibleEnvironment = createContentEnvironment(
+    [
+      createCard("Blocked Publisher", "blocked"),
+      createCard("Visible Publisher", "visible"),
+    ],
+    {
+      blockedPublishers: ["Blocked Publisher"],
+      preferredPublishers: [],
+    },
+    { currentPage: 2, targetPages: [3] },
+  );
+  const unloadedEnvironment = createContentEnvironment(
+    [],
+    {
+      blockedPublishers: ["Blocked Publisher"],
+      preferredPublishers: [],
+    },
+    { currentPage: 2, targetPages: [3] },
+  );
+  const endpointEnvironment = createContentEnvironment(
+    [createCard("Blocked Publisher", "endpoint")],
+    {
+      blockedPublishers: ["Blocked Publisher"],
+      preferredPublishers: [],
+    },
+    { currentPage: 9, targetPages: [] },
+  );
+  await flushPromises();
+
+  assert.equal(visibleEnvironment.getPageLink(3).clicked, 0);
+  assert.equal(unloadedEnvironment.getPageLink(3).clicked, 0);
+  assert.equal(endpointEnvironment.getPageLink(10), undefined);
+});
