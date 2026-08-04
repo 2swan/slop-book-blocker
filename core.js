@@ -347,6 +347,18 @@
     );
   }
 
+  function findAutoAdvanceLink(root, filterResult) {
+    if (
+      !filterResult ||
+      filterResult.total <= 0 ||
+      filterResult.visible !== 0
+    ) {
+      return null;
+    }
+
+    return findAdjacentPageLink(root, 1);
+  }
+
   const api = {
     DEFAULT_BLOCKED_PUBLISHERS,
     STORAGE_KEYS,
@@ -365,6 +377,7 @@
     applyPublisherSettings,
     getPaginationDelta,
     findAdjacentPageLink,
+    findAutoAdvanceLink,
   };
 
   globalScope.PublisherBlockerCore = api;
